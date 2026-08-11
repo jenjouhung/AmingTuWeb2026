@@ -250,7 +250,7 @@ nav a:hover {
   min-height: 36rem;
   isolation: isolate;
   background:
-    linear-gradient(90deg, rgba(251, 250, 246, 0.98), rgba(251, 250, 246, 0.28) 30%, rgba(251, 250, 246, 0.02) 60%),
+    linear-gradient(90deg, rgba(251, 250, 246, 0.96), rgba(251, 250, 246, 0.18) 30%, rgba(251, 250, 246, 0) 60%),
     #fbfaf6;
   overflow: hidden;
 }
@@ -261,8 +261,8 @@ nav a:hover {
   z-index: 2;
   inset: 0;
   background:
-    linear-gradient(90deg, #fbfaf6 0%, rgba(251, 250, 246, 0.74) 13%, rgba(251, 250, 246, 0.18) 36%, rgba(251, 250, 246, 0) 60%),
-    linear-gradient(180deg, rgba(251, 250, 246, 0.58) 0%, rgba(251, 250, 246, 0) 15%, rgba(251, 250, 246, 0) 82%, rgba(251, 250, 246, 0.58) 100%);
+    linear-gradient(90deg, #fbfaf6 0%, rgba(251, 250, 246, 0.62) 13%, rgba(251, 250, 246, 0.1) 36%, rgba(251, 250, 246, 0) 60%),
+    linear-gradient(180deg, rgba(251, 250, 246, 0.38) 0%, rgba(251, 250, 246, 0) 15%, rgba(251, 250, 246, 0) 82%, rgba(251, 250, 246, 0.38) 100%);
   pointer-events: none;
 }
 
@@ -285,8 +285,8 @@ nav a:hover {
   background-position: center right;
   background-repeat: no-repeat;
   background-size: cover;
-  opacity: 0.92;
-  filter: saturate(0.86) contrast(0.98);
+  opacity: 1;
+  filter: saturate(0.96) contrast(1.08);
 }
 
 .facts {
