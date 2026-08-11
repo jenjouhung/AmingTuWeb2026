@@ -151,8 +151,20 @@ nav a:hover {
   font-size: 0.9rem;
 }
 
-.lang-switch span:first-child {
+.lang-switch a {
+  padding: 0.2rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.lang-switch a:hover {
+  color: var(--green);
+  border-color: var(--gold);
+}
+
+.lang-switch a.active {
   color: var(--ink);
+  border-color: var(--gold);
+  font-weight: 750;
 }
 
 .hero {
