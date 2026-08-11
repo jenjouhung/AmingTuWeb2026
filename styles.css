@@ -91,6 +91,54 @@ nav a:hover {
   border-color: var(--gold);
 }
 
+.nav-toggle,
+.menu-button {
+  display: none;
+}
+
+.menu-button {
+  justify-self: end;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.55rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(49, 92, 67, 0.28);
+  color: var(--green);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+.menu-button span,
+.menu-button span::before,
+.menu-button span::after {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.menu-button span {
+  position: relative;
+}
+
+.menu-button span::before,
+.menu-button span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-button span::before {
+  top: -0.36rem;
+}
+
+.menu-button span::after {
+  top: 0.36rem;
+}
+
 .lang-switch {
   justify-self: end;
   display: flex;
@@ -940,7 +988,8 @@ nav a:hover {
 
 @media (max-width: 980px) {
   .site-header {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
   }
 
   nav {
@@ -984,12 +1033,18 @@ nav a:hover {
     min-height: auto;
   }
 
-  .manuscript-panel {
-    display: none;
+  .hero-copy {
+    padding-top: clamp(3rem, 8vw, 5rem);
+    padding-bottom: clamp(3rem, 8vw, 5rem);
   }
 
-  .hero-copy {
-    padding-top: 2rem;
+  .manuscript-panel {
+    min-height: 22rem;
+  }
+
+  .hero h1 span,
+  .hero h1 strong {
+    white-space: normal;
   }
 
   .event-meta,
@@ -1006,6 +1061,12 @@ nav a:hover {
     grid-template-columns: 1fr;
   }
 
+  .award-year {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .photo-grid {
     grid-template-columns: 1fr;
   }
@@ -1019,8 +1080,50 @@ nav a:hover {
 
 @media (max-width: 620px) {
   .site-header {
-    gap: 1rem;
-    padding: 1rem;
+    position: sticky;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .site-header nav {
+    display: none;
+  }
+
+  .nav-toggle:checked ~ nav {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 0.2rem;
+    width: 100%;
+    padding: 0.65rem 0 0.15rem;
+    border-top: 1px solid rgba(185, 145, 67, 0.22);
+  }
+
+  .site-header nav a {
+    padding: 0.78rem 0;
+    border-bottom: 1px solid rgba(49, 92, 67, 0.12);
+  }
+
+  .site-header nav a:last-child {
+    border-bottom: 0;
+  }
+
+  .nav-toggle:checked + .menu-button span {
+    background: transparent;
+  }
+
+  .nav-toggle:checked + .menu-button span::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .nav-toggle:checked + .menu-button span::after {
+    top: 0;
+    transform: rotate(-45deg);
   }
 
   .lang-switch {
@@ -1028,19 +1131,55 @@ nav a:hover {
   }
 
   .hero-copy {
-    padding: 2rem 1.1rem 3rem 2.25rem;
+    padding: 2.6rem 1.1rem 3rem 2.25rem;
   }
 
   .hero h1 {
-    font-size: 3rem;
+    font-size: 2.75rem;
+    line-height: 1;
   }
 
   .hero h1 strong {
-    font-size: 2.65rem;
+    font-size: 2.35rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.35rem;
+  }
+
+  .hero-actions,
+  .link-row,
+  .tag-row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .button,
+  .link-row a {
+    width: 100%;
+  }
+
+  .status-pill {
+    align-items: flex-start;
+    border-radius: 0;
+    line-height: 1.45;
+  }
+
+  .section {
+    padding: 3.25rem 1rem;
+  }
+
+  .section h2 {
+    font-size: 2.05rem;
   }
 
   .profile-card {
     grid-template-columns: 1fr;
+  }
+
+  .criteria-list article {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    padding: 1rem;
   }
 
   .archive-links {
@@ -1049,6 +1188,7 @@ nav a:hover {
 
   .process-grid article {
     grid-template-columns: 1fr;
+    padding: 1.2rem;
   }
 
   .process-grid h3,
@@ -1063,12 +1203,44 @@ nav a:hover {
     margin-top: 0.55rem;
   }
 
-  .site-footer {
+  .timeline-panel article {
+    padding: 1rem;
+  }
+
+  .current-laureate-card {
+    padding: 1rem;
+  }
+
+  .current-laureate-card h3 {
+    font-size: 2.35rem;
+  }
+
+  .project-url {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .award-year {
     align-items: flex-start;
     flex-direction: column;
   }
 
+  .event-meta {
+    gap: 0.55rem;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 2.25rem 1rem;
+  }
+
   .footer-maintainer {
     align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-logo img {
+    width: min(14rem, 72vw);
   }
 }
