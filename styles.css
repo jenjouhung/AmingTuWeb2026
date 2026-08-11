@@ -578,6 +578,32 @@ nav a:hover {
   text-transform: uppercase;
 }
 
+.process-doc-link {
+  display: table;
+  width: fit-content;
+  margin: 0 0 1rem;
+  padding: 0.58rem 0.85rem;
+  border: 1px solid rgba(185, 145, 67, 0.38);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--green);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.process-doc-link::after {
+  content: "↗";
+  margin-left: 0.5rem;
+  color: var(--gold);
+}
+
+.process-doc-link:hover {
+  border-color: var(--gold);
+  background: var(--white);
+}
+
 .timeline-panel {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
