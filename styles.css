@@ -1168,6 +1168,20 @@ nav a:hover {
     display: none;
   }
 
+  .nav-toggle:checked ~ .lang-switch {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    justify-content: flex-start;
+    gap: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(49, 92, 67, 0.12);
+  }
+
+  .nav-toggle:checked ~ .lang-switch a {
+    padding: 0.4rem 0.15rem;
+  }
+
   .hero-copy {
     padding: 2.6rem 1.1rem 3rem 2.25rem;
   }
